@@ -45,17 +45,26 @@ a{color:inherit}
 .menu svg{width:20px;height:20px}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;height:min(760px,calc(100svh - 76px));min-height:560px;overflow:hidden}
+.hero{position:relative;height:max(820px,calc(100svh - 76px));overflow:hidden}
+@media (max-width:720px){.hero{height:max(760px,calc(100svh - 76px))}}
 .arch{position:absolute;left:-12%;right:-12%;top:60px;height:1400px;background:var(--y);border-radius:50% 50% 0 0}
-.hero-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:60px;text-align:center}
+.hero-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 0 64px;text-align:center}
 .hero-top{font-size:16px;color:var(--olive);font-weight:500;margin:0 0 16px}
-.big{position:relative;font:400 clamp(44px,12.5vw,176px)/.95 var(--bold);letter-spacing:-.02em;margin:0}
+.big{position:relative;font:400 clamp(44px,11vw,156px)/.95 var(--bold);letter-spacing:-.02em;margin:0}
 .big .ast{position:absolute;right:-.32em;top:-.08em;font-size:.38em}
 .doodle{position:absolute;left:-.62em;top:-.42em;width:.62em;height:auto}
 .hero-row{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:20px}
 .arrow{width:clamp(80px,24vw,360px);height:24px}
 .pill-yr{font:400 clamp(48px,7vw,96px)/1 var(--serif);background:linear-gradient(#fffef4,#fff4c4);padding:8px .42em 14px;border-radius:999px;box-shadow:0 24px 44px rgba(120,100,0,.2)}
-.hero-sub{margin:28px 0 0;font-size:18px}
+.hero-h1{margin:0;display:flex;flex-direction:column;align-items:center}
+.owner{font:400 clamp(40px,7.4vw,108px)/1 var(--serif);letter-spacing:-.01em;margin-bottom:.06em;position:relative}
+.owner::after{content:"";position:absolute;left:4%;right:4%;bottom:-.04em;height:.12em;background:var(--white);border-radius:999px;z-index:-1}
+.big{display:inline-block}
+.hero-sub{margin:28px 0 0;font-size:clamp(18px,2vw,22px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.rot{display:inline-block;background:var(--white);border-radius:999px;padding:6px 20px 8px;box-shadow:var(--shadow-s);font-weight:600;min-width:14ch}
+.rot-w{display:inline-block}
+.hero-sub2{margin:14px 0 0;font-size:15px;color:var(--olive);font-weight:500}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero-sub b{font-weight:600}
 .scroll{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:13px;color:var(--olive);text-decoration:none;line-height:1.4}
 
@@ -145,7 +154,8 @@ h2 .serif{font-size:1.06em}
 .agent b em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;background:var(--y);color:var(--ink);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .agent p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:#cfcbbd}
 .built{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#cfcbbd;font-size:15px}
-.built span{background:#2a2a27;border-radius:999px;padding:6px 14px;color:var(--cream)}
+.built span{display:inline-flex;align-items:center;gap:8px;background:#2a2a27;border-radius:999px;padding:6px 14px 6px 8px;color:var(--cream)}
+.built span svg{width:20px;height:20px;flex:none;background:#fff;border-radius:50%;padding:3px;color:var(--ink)}
 
 /* Toolkit */
 .kit{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -163,6 +173,7 @@ h2 .serif{font-size:1.06em}
 .talk:hover{background:var(--y3)}
 .talk .yr{font:400 36px/1 var(--serif)}
 .talk h3{margin:0;font-size:20px;font-weight:600;line-height:1.35}
+.soon{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12.5px;font-weight:600;background:var(--y);border-radius:999px;padding:3px 10px}
 .talk .ev{color:var(--ink2);font-size:15px}
 .talk .go{justify-self:end;display:inline-flex;align-items:center;gap:8px;background:var(--white);border-radius:999px;padding:10px 18px;box-shadow:var(--shadow-s);text-decoration:none;font-weight:600;font-size:15px;transition:background-color .2s var(--ease)}
 .talk .go:hover{background:var(--y)}
@@ -267,16 +278,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="hero" id="top" aria-label="Portfolio 2026">
   <div class="arch" aria-hidden="true"></div>
   <div class="hero-in">
-    <p class="hero-top" data-in>Kalyani Rajendra Desai · Senior Technical Writer</p>
-    <h1 class="big" data-in>
+    <p class="hero-top" data-in>Senior Technical Writer · Red Hat · International speaker</p>
+    <h1 class="hero-h1" data-in><span class="owner">Kalyani Desai's</span>
+    <span class="big">
       <svg class="doodle" viewBox="0 0 110 90" fill="none" stroke="#1d1d1b" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M92 84C80 56 70 38 46 26"/><path d="M92 84C96 54 104 34 108 22"/><path d="M90 80C66 72 40 74 14 84"/><path d="M40 10l8 10M64 4l2 14"/></svg>
-      PORTFOLIO<span class="ast" aria-hidden="true">✱</span>
+      PORTFOLIO<span class="ast" aria-hidden="true">✱</span></span>
     </h1>
     <div class="hero-row" data-in>
       <svg class="arrow" viewBox="0 0 360 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H352M340 2l12 10-12 10" fill="none" stroke="#1d1d1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="pill-yr">2026</span>
     </div>
-    <p class="hero-sub" data-in>Docs for <b>Red Hat OpenShift</b>, written with care and powered by AI</p>
+    <p class="hero-sub" data-in>I write docs that <span class="rot"><span class="rot-w" aria-hidden="true">make OpenShift feel human</span></span><span class="sr-only">I write docs that make OpenShift feel human, AI agents fact-check before you do, neurodivergent minds can navigate, start with your job, not our menus, ship on release day, not after</span></p>
+    <p class="hero-sub2" data-in>Engineer by degree · Data scientist by training · Writer by heart</p>
   </div>
   <a class="scroll" href="#about">Scroll down<br>to view<br>↓</a>
 </section>
@@ -332,7 +345,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <p class="org">Red Hat · Pune, India</p>
           <ul>
             <li><b>Own documentation strategy and delivery end to end</b> for Red Hat OpenShift, OpenShift Serverless and Serverless Logic, their upstream projects and OCP-aligned products.</li>
-            <li><b>Led the Jobs-to-be-Done redesign</b> of OpenShift-related docs, moving content from feature-based topics to user goals and real workflows.</li>
+            <li><b>Led the Jobs-to-be-Done redesign</b> for Red Hat Developer Hub, the monitoring stack for Red Hat OpenShift, the Cluster Observability Operator, OpenShift Serverless and OpenShift Pipelines, moving content from feature-based topics to user goals and real workflows.</li>
             <li><b>Built the Serverless Logic downstream doc set from zero</b>, from content inventory to structure to the full Red Hat documentation set.</li>
             <li><b>Pioneered AI in the team's doc workflow</b> with 13 skills and agents that flag doc impact, catch drift, audit quality and test samples.</li>
             <li><b>Partner with engineering, product and SMEs</b> to plan release content, and document AI features and capabilities.</li>
@@ -341,9 +354,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         </article>
         <article class="job">
           <span class="when">2018 – 2021</span>
-          <h3>Earlier portfolio: Business Automation</h3>
-          <p class="org">Red Hat Process Automation Manager · Red Hat Decision Manager</p>
-          <ul><li>Owned the full documentation for both products, built on <b>jBPM</b> and <b>Drools</b>, across multiple releases before moving to the OpenShift portfolio.</li></ul>
+          <h3>Technical Writer</h3>
+          <p class="org">Red Hat · Business Automation portfolio</p>
+          <ul><li>Technical writer for Red Hat Process Automation Manager and Red Hat Decision Manager, built on <b>jBPM</b> and <b>Drools</b>, and their upstream community projects, across multiple releases before moving to the OpenShift portfolio.</li></ul>
+          <div class="tags"><span>Red Hat Process Automation Manager</span><span>Red Hat Decision Manager</span><span>jBPM</span><span>Drools</span><span>Upstream projects</span></div>
         </article>
         <article class="job">
           <span class="when">2018 – 2019</span>
@@ -373,8 +387,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </article>
       <article class="case">
         <span class="no" aria-hidden="true">02</span>
-        <div><h3>Docs organised around the user's job</h3><span class="prod">OpenShift-related docs</span></div>
-        <dl><div><dt>The challenge</dt><dd>Content organised by feature, while readers arrive with goals and workflows.</dd></div><div><dt>What I did</dt><dd>Led the Jobs-to-be-Done redesign and turned the method into a reusable AI skill that analyses and restructures enterprise docs.</dd></div><div><dt>The result</dt><dd>Docs that follow real user goals instead of product menus.</dd></div></dl>
+        <div><h3>Docs organised around the user's job</h3><span class="prod">Red Hat Developer Hub · Monitoring stack for Red Hat OpenShift · Red Hat OpenShift Cluster Observability Operator · Red Hat OpenShift Serverless · Red Hat OpenShift Pipelines</span></div>
+        <dl><div><dt>The challenge</dt><dd>Content organised by feature, while readers arrive with goals and workflows.</dd></div><div><dt>What I did</dt><dd>Led the Jobs-to-be-Done redesign across five products, then turned the method into a reusable AI skill that analyses and restructures enterprise docs.</dd></div><div><dt>The result</dt><dd>Docs that follow real user goals instead of product menus.</dd></div></dl>
       </article>
       <article class="case">
         <span class="no" aria-hidden="true">03</span>
@@ -390,7 +404,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">AI skills and agents</span><h2 id="agents-title">13 helpers I <span class="serif">built</span></h2></div><p>Skills, scripts and agents that solve real problems across the documentation lifecycle.</p></div>
     <div class="lanes" id="lanes"></div>
-    <div class="built">Built with <span>Claude</span><span>Claude Code</span><span>ChatGPT</span><span>Gemini</span><span>Copilot</span><span>Prompt engineering</span></div>
+    <div class="built">Built with <span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 257"><path fill="#d97757" d="m50.228 170.321l50.357-28.257l.843-2.463l-.843-1.361h-2.462l-8.426-.518l-28.775-.778l-24.952-1.037l-24.175-1.296l-6.092-1.297L0 125.796l.583-3.759l5.12-3.434l7.324.648l16.202 1.101l24.304 1.685l17.629 1.037l26.118 2.722h4.148l.583-1.685l-1.426-1.037l-1.101-1.037l-25.147-17.045l-27.22-18.017l-14.258-10.37l-7.713-5.25l-3.888-4.925l-1.685-10.758l7-7.713l9.397.649l2.398.648l9.527 7.323l20.35 15.75L94.817 91.9l3.889 3.24l1.555-1.102l.195-.777l-1.75-2.917l-14.453-26.118l-15.425-26.572l-6.87-11.018l-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0l10.63 1.426l4.472 3.888l6.61 15.101l10.694 23.786l16.591 32.34l4.861 9.592l2.592 8.879l.973 2.722h1.685v-1.556l1.36-18.211l2.528-22.36l2.463-28.776l.843-8.1l4.018-9.722l7.971-5.25l6.222 2.981l5.12 7.324l-.713 4.73l-3.046 19.768l-5.962 30.98l-3.889 20.739h2.268l2.593-2.593l10.499-13.934l17.628-22.036l7.778-8.749l9.073-9.657l5.833-4.601h11.018l8.1 12.055l-3.628 12.443l-11.342 14.388l-9.398 12.184l-13.48 18.147l-8.426 14.518l.778 1.166l2.01-.194l30.46-6.481l16.462-2.982l19.637-3.37l8.88 4.148l.971 4.213l-3.5 8.62l-20.998 5.184l-24.628 4.926l-36.682 8.685l-.454.324l.519.648l16.526 1.555l7.065.389h17.304l32.21 2.398l8.426 5.574l5.055 6.805l-.843 5.184l-12.962 6.611l-17.498-4.148l-40.83-9.721l-14-3.5h-1.944v1.167l11.666 11.406l21.387 19.314l26.767 24.887l1.36 6.157l-3.434 4.86l-3.63-.518l-23.526-17.693l-9.073-7.972l-20.545-17.304h-1.36v1.814l4.73 6.935l25.017 37.59l1.296 11.536l-1.814 3.76l-6.481 2.268l-7.13-1.297l-14.647-20.544l-15.1-23.138l-12.185-20.739l-1.49.843l-7.194 77.448l-3.37 3.953l-7.778 2.981l-6.48-4.925l-3.436-7.972l3.435-15.749l4.148-20.544l3.37-16.333l3.046-20.285l1.815-6.74l-.13-.454l-1.49.194l-15.295 20.999l-23.267 31.433l-18.406 19.702l-4.407 1.75l-7.648-3.954l.713-7.064l4.277-6.286l25.47-32.405l15.36-20.092l9.917-11.6l-.065-1.686h-.583L44.07 198.125l-12.055 1.555l-5.185-4.86l.648-7.972l2.463-2.593l20.35-13.999z"/></svg>Claude</span><span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 257"><path fill="#d97757" d="m50.228 170.321l50.357-28.257l.843-2.463l-.843-1.361h-2.462l-8.426-.518l-28.775-.778l-24.952-1.037l-24.175-1.296l-6.092-1.297L0 125.796l.583-3.759l5.12-3.434l7.324.648l16.202 1.101l24.304 1.685l17.629 1.037l26.118 2.722h4.148l.583-1.685l-1.426-1.037l-1.101-1.037l-25.147-17.045l-27.22-18.017l-14.258-10.37l-7.713-5.25l-3.888-4.925l-1.685-10.758l7-7.713l9.397.649l2.398.648l9.527 7.323l20.35 15.75L94.817 91.9l3.889 3.24l1.555-1.102l.195-.777l-1.75-2.917l-14.453-26.118l-15.425-26.572l-6.87-11.018l-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0l10.63 1.426l4.472 3.888l6.61 15.101l10.694 23.786l16.591 32.34l4.861 9.592l2.592 8.879l.973 2.722h1.685v-1.556l1.36-18.211l2.528-22.36l2.463-28.776l.843-8.1l4.018-9.722l7.971-5.25l6.222 2.981l5.12 7.324l-.713 4.73l-3.046 19.768l-5.962 30.98l-3.889 20.739h2.268l2.593-2.593l10.499-13.934l17.628-22.036l7.778-8.749l9.073-9.657l5.833-4.601h11.018l8.1 12.055l-3.628 12.443l-11.342 14.388l-9.398 12.184l-13.48 18.147l-8.426 14.518l.778 1.166l2.01-.194l30.46-6.481l16.462-2.982l19.637-3.37l8.88 4.148l.971 4.213l-3.5 8.62l-20.998 5.184l-24.628 4.926l-36.682 8.685l-.454.324l.519.648l16.526 1.555l7.065.389h17.304l32.21 2.398l8.426 5.574l5.055 6.805l-.843 5.184l-12.962 6.611l-17.498-4.148l-40.83-9.721l-14-3.5h-1.944v1.167l11.666 11.406l21.387 19.314l26.767 24.887l1.36 6.157l-3.434 4.86l-3.63-.518l-23.526-17.693l-9.073-7.972l-20.545-17.304h-1.36v1.814l4.73 6.935l25.017 37.59l1.296 11.536l-1.814 3.76l-6.481 2.268l-7.13-1.297l-14.647-20.544l-15.1-23.138l-12.185-20.739l-1.49.843l-7.194 77.448l-3.37 3.953l-7.778 2.981l-6.48-4.925l-3.436-7.972l3.435-15.749l4.148-20.544l3.37-16.333l3.046-20.285l1.815-6.74l-.13-.454l-1.49.194l-15.295 20.999l-23.267 31.433l-18.406 19.702l-4.407 1.75l-7.648-3.954l.713-7.064l4.277-6.286l25.47-32.405l15.36-20.092l9.917-11.6l-.065-1.686h-.583L44.07 198.125l-12.055 1.555l-5.185-4.86l.648-7.972l2.463-2.593l20.35-13.999z"/></svg>Claude Code</span><span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 260"><path d="M239.184 106.203a64.72 64.72 0 0 0-5.576-53.103C219.452 28.459 191 15.784 163.213 21.74A65.586 65.586 0 0 0 52.096 45.22a64.72 64.72 0 0 0-43.23 31.36c-14.31 24.602-11.061 55.634 8.033 76.74a64.67 64.67 0 0 0 5.525 53.102c14.174 24.65 42.644 37.324 70.446 31.36a64.72 64.72 0 0 0 48.754 21.744c28.481.025 53.714-18.361 62.414-45.481a64.77 64.77 0 0 0 43.229-31.36c14.137-24.558 10.875-55.423-8.083-76.483m-97.56 136.338a48.4 48.4 0 0 1-31.105-11.255l1.535-.87l51.67-29.825a8.6 8.6 0 0 0 4.247-7.367v-72.85l21.845 12.636c.218.111.37.32.409.563v60.367c-.056 26.818-21.783 48.545-48.601 48.601M37.158 197.93a48.35 48.35 0 0 1-5.781-32.589l1.534.921l51.722 29.826a8.34 8.34 0 0 0 8.441 0l63.181-36.425v25.221a.87.87 0 0 1-.358.665l-52.335 30.184c-23.257 13.398-52.97 5.431-66.404-17.803M23.549 85.38a48.5 48.5 0 0 1 25.58-21.333v61.39a8.29 8.29 0 0 0 4.195 7.316l62.874 36.272l-21.845 12.636a.82.82 0 0 1-.767 0L41.353 151.53c-23.211-13.454-31.171-43.144-17.804-66.405zm179.466 41.695l-63.08-36.63L161.73 77.86a.82.82 0 0 1 .768 0l52.233 30.184a48.6 48.6 0 0 1-7.316 87.635v-61.391a8.54 8.54 0 0 0-4.4-7.213m21.742-32.69l-1.535-.922l-51.619-30.081a8.39 8.39 0 0 0-8.492 0L99.98 99.808V74.587a.72.72 0 0 1 .307-.665l52.233-30.133a48.652 48.652 0 0 1 72.236 50.391zM88.061 139.097l-21.845-12.585a.87.87 0 0 1-.41-.614V65.685a48.652 48.652 0 0 1 79.757-37.346l-1.535.87l-51.67 29.825a8.6 8.6 0 0 0-4.246 7.367zm11.868-25.58L128.067 97.3l28.188 16.218v32.434l-28.086 16.218l-28.188-16.218z"/></svg>ChatGPT</span><span><svg aria-hidden="true" focusable="false" viewBox="0 0 512 188"><defs><radialGradient id="SVGPMo0zqwk" cx="85.738%" cy="25.354%" r="103.154%" fx="85.738%" fy="25.354%" gradientTransform="matrix(-.86887 .47915 -.39276 -.66723 1.702 .012)"><stop offset="0%" stop-color="#5baeff"/><stop offset="100%" stop-color="#9cbfff"/></radialGradient><radialGradient id="SVG6LOdsc2X" cx="61.879%" cy="26.683%" r="80.612%" fx="61.879%" fy="26.683%" gradientTransform="matrix(-.14736 .90946 -.98908 -.1355 .974 -.26)"><stop offset="0%" stop-color="#409dff"/><stop offset="100%" stop-color="#64b0ff"/></radialGradient><radialGradient id="SVGRoCRHePI" cx="53.184%" cy="19.021%" r="110.789%" fx="53.184%" fy="19.021%" gradientTransform="matrix(-.16226 .97112 -.66046 -.23858 .744 -.28)"><stop offset="0%" stop-color="#177cff"/><stop offset="100%" stop-color="#4da4ff"/></radialGradient><radialGradient id="SVG8W8bkc7G" cx="-182.665%" cy="10.869%" r="521.404%" fx="-182.665%" fy="10.869%" gradientTransform="matrix(.41608 .16332 -.90933 .07473 -.968 .399)"><stop offset="0%" stop-color="#1c7aff"/><stop offset="100%" stop-color="#76a9ff"/><stop offset="100%" stop-color="#8fb9ff"/></radialGradient><linearGradient id="SVGKvzpwcOj" x1="48.887%" x2="48.887%" y1="8.809%" y2="100%"><stop offset="0%" stop-color="#076eff"/><stop offset="100%" stop-color="#3e93ff"/></linearGradient><linearGradient id="SVGaWXYB1Pi" x1="13.217%" x2="78.598%" y1="0%" y2="94.201%"><stop offset="0%" stop-color="#076eff"/><stop offset="100%" stop-color="#69a3ff"/></linearGradient></defs><path fill="url(#SVGPMo0zqwk)" d="M125.939 126.64q0 26.094-15.482 41.575q-17.395 18.438-45.748 18.438q-27.135 0-45.923-18.786Q0 149.08 0 121.597q0-27.485 18.786-46.27Q37.573 56.54 64.71 56.54q13.741 0 25.918 4.87t20.004 13.742l-11.48 11.48q-5.74-6.957-14.873-10.871t-19.57-3.914q-20.351 0-34.441 14.09q-13.916 14.264-13.916 35.66t13.916 35.659q14.09 14.09 34.442 14.09q18.613 0 30.963-10.437t14.263-28.702H64.71v-14.96h60.36q.87 4.872.87 9.394"/><path fill="url(#SVG6LOdsc2X)" d="M176.17 96.205q19.152 0 30.485 12.387q11.334 12.388 11.334 34.703l-.176 1.757h-67.648q.352 12.651 8.434 20.382q8.083 7.73 19.328 7.73q15.462 0 24.248-15.461l14.408 7.028q-5.799 10.894-16.077 17.044t-23.282 6.15q-18.976 0-31.276-13.003t-12.299-32.857q0-19.68 11.948-32.77t30.573-13.09m-.351 14.76q-9.137 0-15.726 5.622q-6.59 5.623-8.698 15.11h49.374q-.702-8.96-7.292-14.846t-17.658-5.887"/><path fill="url(#SVGRoCRHePI)" d="M244.493 184.843h-16.116V99.008h15.416v11.912h.7q3.68-6.306 11.299-10.51q7.62-4.206 15.153-4.205q9.459 0 16.641 4.38q7.182 4.379 10.51 12.086q10.687-16.466 29.605-16.466q14.89 0 22.948 9.11q8.058 9.108 8.058 25.925v53.603h-16.116v-51.15q0-12.088-4.38-17.43q-4.379-5.343-14.714-5.343q-9.285 0-15.59 7.883q-6.307 7.882-6.307 18.568v47.472h-16.116v-51.15q0-12.088-4.38-17.43q-4.379-5.343-14.714-5.343q-9.285 0-15.59 7.883q-6.307 7.882-6.307 18.568z"/><path fill="url(#SVGKvzpwcOj)" d="M393.263 69.216q0 4.737-3.334 8.07q-3.334 3.335-8.071 3.335t-8.071-3.334t-3.334-8.071q0-4.738 3.334-8.071q3.334-3.334 8.07-3.334q4.74 0 8.072 3.334q3.334 3.334 3.334 8.07m-3.334 29.652v85.975h-16.142V98.868z"/><path fill="url(#SVG8W8bkc7G)" d="M512 69.216q0 4.737-3.334 8.07q-3.334 3.335-8.07 3.335q-4.74 0-8.072-3.334q-3.333-3.334-3.334-8.071q0-4.738 3.334-8.071q3.334-3.334 8.071-3.334t8.071 3.334t3.334 8.07m-3.334 29.652v85.975h-16.142V98.868z"/><path fill="url(#SVGaWXYB1Pi)" d="M404.004 99.008h15.415v11.912h.7q3.68-6.306 11.3-10.51q7.62-4.206 15.853-4.205q15.765 0 24.261 9.022q8.496 9.02 8.496 25.663v53.953h-16.116v-52.902q-.526-21.021-21.196-21.021q-9.634 0-16.116 7.795t-6.481 18.656v47.472h-16.116z"/><path fill="#076eff" d="M348.374 72.76c-2.846-18.788-17.592-33.533-36.38-36.38c18.788-2.847 33.534-17.593 36.38-36.38c2.847 18.787 17.593 33.533 36.38 36.38c-18.787 2.847-33.533 17.592-36.38 36.38"/></svg>Gemini</span><span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 208"><path d="M205.28 31.36c14.096 14.88 20.016 35.2 22.512 63.68c6.626 0 12.805 1.47 16.976 7.152l7.792 10.56A17.55 17.55 0 0 1 256 123.2v28.688c-.008 3.704-1.843 7.315-4.832 9.504C215.885 187.222 172.35 208 128 208c-49.066 0-98.19-28.273-123.168-46.608c-2.989-2.189-4.825-5.8-4.832-9.504V123.2c0-3.776 1.2-7.424 3.424-10.464l7.792-10.544c4.173-5.657 10.38-7.152 16.992-7.152c2.496-28.48 8.4-48.8 22.512-63.68C77.331 3.165 112.567.06 127.552 0H128c14.72 0 50.4 2.88 77.28 31.36m-77.264 47.376c-3.04 0-6.544.176-10.272.544c-1.312 4.896-3.248 9.312-6.08 12.128c-11.2 11.2-24.704 12.928-31.936 12.928c-6.802 0-13.927-1.42-19.744-5.088c-5.502 1.808-10.786 4.415-11.136 10.912c-.586 12.28-.637 24.55-.688 36.824c-.026 6.16-.05 12.322-.144 18.488c.024 3.579 2.182 6.903 5.44 8.384C79.936 185.92 104.976 192 128.016 192c23.008 0 48.048-6.08 74.512-18.144c3.258-1.48 5.415-4.805 5.44-8.384c.317-18.418.062-36.912-.816-55.312h.016c-.342-6.534-5.648-9.098-11.168-10.912c-5.82 3.652-12.927 5.088-19.728 5.088c-7.232 0-20.72-1.728-31.936-12.928c-2.832-2.816-4.768-7.232-6.08-12.128a106 106 0 0 0-10.24-.544m-26.941 43.93c5.748 0 10.408 4.66 10.408 10.409v19.183c0 5.749-4.66 10.409-10.408 10.409s-10.408-4.66-10.408-10.409v-19.183c0-5.748 4.66-10.408 10.408-10.408m53.333 0c5.749 0 10.409 4.66 10.409 10.409v19.183c0 5.749-4.66 10.409-10.409 10.409c-5.748 0-10.408-4.66-10.408-10.409v-19.183c0-5.748 4.66-10.408 10.408-10.408M81.44 28.32c-11.2 1.12-20.64 4.8-25.44 9.92c-10.4 11.36-8.16 40.16-2.24 46.24c4.32 4.32 12.48 7.2 21.28 7.2c6.72 0 19.52-1.44 30.08-12.16c4.64-4.48 7.52-15.68 7.2-27.04c-.32-9.12-2.88-16.64-6.72-19.84c-4.16-3.68-13.6-5.28-24.16-4.32m68.96 4.32c-3.84 3.2-6.4 10.72-6.72 19.84c-.32 11.36 2.56 22.56 7.2 27.04c10.56 10.72 23.36 12.16 30.08 12.16c8.8 0 16.96-2.88 21.28-7.2c5.92-6.08 8.16-34.88-2.24-46.24c-4.8-5.12-14.24-8.8-25.44-9.92c-10.56-.96-20 .64-24.16 4.32M128 56c-2.56 0-5.6.16-8.96.48c.32 1.76.48 3.68.64 5.76c0 1.44 0 2.88-.16 4.48c3.2-.32 5.92-.32 8.48-.32s5.28 0 8.48.32c-.16-1.6-.16-3.04-.16-4.48c.16-2.08.32-4 .64-5.76c-3.36-.32-6.4-.48-8.96-.48"/></svg>Copilot</span><span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/></svg>Prompt engineering</span></div>
   </div>
 </section>
 
@@ -412,7 +426,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">International speaker</span><h2 id="talks-title">On <span class="serif">stage</span></h2></div><div class="themes"><span>Accessibility</span><span>Neuroaccessible docs</span><span>Open source docs</span><span>AI and writers</span></div></div>
     <div class="talks" data-group>
-      <div class="talk"><span class="yr">2026</span><h3>404: Empathy Not Found</h3><span class="ev">IndiaFOSS · Bengaluru</span><a class="go" href="https://fossunited.org/c/indiafoss/2026/cfp/c9kecg3h9i" target="_blank" rel="noopener">Talk page <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <div class="talk"><span class="yr">2026</span><h3>404: Empathy Not Found <span class="soon">Recording coming soon</span></h3><span class="ev">IndiaFOSS · Bengaluru</span><a class="go" href="https://fossunited.org/c/indiafoss/2026/cfp/c9kecg3h9i" target="_blank" rel="noopener">Talk page <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       <div class="talk"><span class="yr">2026</span><h3>Cognitive A11y: Designing Neuroaccessible Docs for Neurodivergent Minds</h3><span class="ev">DevConf.IN · Pune</span><a class="go" href="https://www.youtube.com/watch?v=9_N5_aTu5P8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg> Watch</a></div>
       <div class="talk"><span class="yr">2026</span><h3>Will AI Replace Writers? No, But It Will Replace Writers Who Don't Evolve and Adapt</h3><span class="ev">DevConf.IN · Pune</span><a class="go" href="https://www.youtube.com/watch?v=XQ-hOq0UP2M" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg> Watch</a></div>
       <div class="talk"><span class="yr">2025</span><h3>Open Docs, Open Doors: Getting Started with Open Source Documentation</h3><span class="ev">DevConf.IN · Pune</span><a class="go" href="https://www.youtube.com/watch?v=vXyLxQpw-1s&amp;t=196s" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg> Watch</a></div>
@@ -427,7 +441,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">Community and volunteering</span><h2 id="comm-title">Content <span class="serif">leadership</span></h2></div><p>Leading content teams for Pune's biggest tech community events, and now a Women Techmakers Ambassador.</p></div>
     <div class="comm" data-group>
-      <div class="cm feat"><span class="yr">2026</span><div><b>Women Techmakers Ambassador</b><span>Women Techmakers · Google</span><p>Selected as a WTM Ambassador for 2026, championing women in tech in the community.</p></div></div>
+      <div class="cm feat"><span class="yr">2026</span><div><b>Women Techmakers Ambassador</b><span>Women Techmakers · Technovation</span><p>Selected as a WTM Ambassador for 2026, championing women in tech in the community.</p></div></div>
       <div class="cm"><span class="yr">2026</span><b>Content Team Lead</b><span>DevFest Pune · GDG Pune</span></div>
       <div class="cm"><span class="yr">2025</span><b>Content Lead</b><span>International Women's Day Pune · Women Techmakers</span><p>Social posts, captions and website content for the "Redefine Possible" theme.</p></div>
       <div class="cm"><span class="yr">2025</span><b>Content Curator and Writer</b><span>DevConf.IN · Red Hat</span><p>Website copy, speaker spotlights and campaigns that helped drive registrations.</p></div>
@@ -486,6 +500,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     return '<div class="lane"><h3><span>' + (i + 1) + '</span>' + l + '</h3><ul>' +
       list.map(a => '<li class="agent"><b>' + a[1] + (a[3] ? '<em>Flagship</em>' : '') + '</b><p>' + a[2] + '</p></li>').join('') + '</ul></div>';
   }).join('');
+
+
+  // Rotating tagline
+  const rot = document.querySelector('.rot-w');
+  if (rot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const phrases = ["make OpenShift feel human", "AI agents fact-check before you do", "neurodivergent minds can navigate", "start with your job, not our menus", "ship on release day, not after"]; let i = 0;
+    setInterval(() => {
+      i = (i + 1) % phrases.length;
+      if (window.gsap) {
+        gsap.to(rot, { autoAlpha: 0, y: -10, duration: .3, ease: 'power2.in', onComplete: () => { rot.textContent = phrases[i]; gsap.fromTo(rot, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power3.out' }); } });
+      } else rot.textContent = phrases[i];
+    }, 2800);
+  }
 
   // Nav: shadow on scroll, current section highlight, mobile menu
   const nav = document.getElementById('nav');
