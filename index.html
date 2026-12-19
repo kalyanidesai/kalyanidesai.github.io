@@ -15,44 +15,63 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Abril+Fatface&family=DM+Serif+Display&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{--paper:#f4efe6;--ink:#1d1d1b;--muted:#7a7465;--text2:#4a4639;--y:#f6d743;--b:#1f44c8;--cream:#f3f1ec;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--paper:#f4efe6;--ink:#1d1d1b;--muted:#7a7465;--text2:#4a4639;--y:#fbf0a4;--b:#1f44c8;--cream:#f3f1ec;--wood:#b98c5f;--wood2:#9a7149;--ease:cubic-bezier(.2,.7,.2,1)}
 html,body{margin:0}
 body{min-height:100svh;background:var(--paper);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;display:flex;flex-direction:column}
-main{flex:1;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;width:min(1240px,100%);margin:0 auto;padding:48px clamp(24px,6vw,96px)}
+main{flex:1;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px;width:min(1280px,100%);margin:0 auto;padding:48px clamp(24px,6vw,96px)}
 .eyebrow{margin:0 0 20px;font-size:14px;letter-spacing:.04em;color:var(--muted)}
 h1{margin:0;font:400 clamp(72px,10.4vw,150px)/.9 "DM Serif Display",serif;letter-spacing:-.02em}
 .lede{margin:28px 0 0;max-width:460px;font-size:clamp(16px,1.4vw,19px);color:var(--text2)}
 .lede b{color:var(--ink);font-weight:500}
 
-.shelf{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px;height:clamp(360px,62vh,560px);padding:0 20px;border-bottom:3px solid var(--ink)}
-.plain{width:clamp(36px,4vw,58px);border-radius:3px 3px 0 0}
-.spine{position:relative;width:clamp(72px,6.4vw,92px);height:84%;display:flex;align-items:center;justify-content:center;border-radius:3px 3px 0 0;text-decoration:none;transition:transform .45s var(--ease);outline:none}
-.spine .t{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;display:flex;align-items:center;gap:14px}
-.spine small{font:500 11px "Work Sans",sans-serif;letter-spacing:.16em;opacity:.75}
-.bold{background:var(--y);color:var(--ink);height:88%}
-.bold b{font:400 clamp(26px,2.4vw,32px) "Archivo Black",sans-serif}
-.calm{background:var(--b);color:var(--cream)}
-.calm b{font:400 clamp(30px,2.7vw,36px) "Abril Fatface",serif}
-.spine::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);white-space:nowrap;font-size:13px;color:var(--muted);opacity:0;transition:opacity .3s}
-@media (hover:hover){
-  .spine:hover{transform:translateY(-40px)}
-  .spine:hover::after{opacity:1}
-}
-.spine:focus-visible{transform:translateY(-40px);box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
-.spine:focus-visible::after{opacity:1}
+/* shelf */
+.stage{--u:clamp(.62px,.07vw,1px);display:flex;justify-content:center}
+.shelf{position:relative;display:flex;align-items:flex-end;gap:calc(5px*var(--u)/1px);padding:0 calc(26*var(--u));border-bottom:calc(14*var(--u)) solid var(--wood);box-shadow:0 calc(10*var(--u)) 0 var(--wood2)}
+.bk{position:relative;flex:none;border-radius:4px 4px 1px 1px;box-shadow:inset calc(6*var(--u)) 0 0 rgba(255,255,255,.2),inset calc(-8*var(--u)) 0 0 rgba(0,0,0,.1)}
+.bk::before,.bk::after{content:"";position:absolute;left:0;right:0;height:calc(5*var(--u));background:rgba(0,0,0,.13)}
+.bk::before{top:calc(34*var(--u));box-shadow:0 calc(10*var(--u)) 0 rgba(0,0,0,.13)}
+.bk::after{bottom:calc(34*var(--u));box-shadow:0 calc(-10*var(--u)) 0 rgba(0,0,0,.13)}
+.lean{transform:rotate(-8deg);transform-origin:bottom right;margin-right:calc(16*var(--u))}
+.end{position:relative;flex:none;width:calc(20*var(--u));height:calc(150*var(--u));background:#3b3a36;border-radius:3px 3px 0 0}
+.end::before{content:"";position:absolute;bottom:0;left:100%;width:calc(36*var(--u));height:calc(8*var(--u));background:#3b3a36}
+.end.r{transform:scaleX(-1)}
+.pot{flex:none;align-self:flex-end}
+.trail{position:absolute;right:calc(70*var(--u));top:100%;width:calc(90*var(--u));pointer-events:none}
 
-.wipe{position:fixed;inset:0;z-index:10;pointer-events:none;visibility:hidden}
+.ed{display:flex;align-items:center;justify-content:center;text-decoration:none;width:calc(92*var(--u));transition:transform .5s var(--ease);outline:none}
+.ed .t{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;display:flex;align-items:center;gap:calc(14*var(--u))}
+.ed small{font:500 calc(11*var(--u)) "Work Sans",sans-serif;letter-spacing:.16em;opacity:.7}
+.ed .mk{position:absolute;bottom:calc(62*var(--u));left:50%;transform:translateX(-50%);width:calc(26*var(--u));height:calc(26*var(--u));border-radius:50%;border:2px solid currentColor;font:400 calc(13*var(--u))/calc(22*var(--u)) "DM Serif Display",serif;text-align:center}
+.bold{background:var(--y);color:var(--ink);height:calc(460*var(--u))}
+.bold b{font:400 calc(30*var(--u)) "Archivo Black",sans-serif}
+.calm{background:var(--b);color:var(--cream);height:calc(430*var(--u))}
+.calm b{font:400 calc(34*var(--u)) "Abril Fatface",serif}
+.ed::marker{content:none}
+.tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;font-size:13px;color:var(--muted);opacity:0;transition:opacity .3s;pointer-events:none}
+@media (hover:hover){.ed:hover{transform:translateY(-36px)}.ed:hover .tip{opacity:1}}
+.ed:focus-visible{transform:translateY(-36px);box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
+.ed:focus-visible .tip{opacity:1}
+
+/* opening book */
+.veil{position:fixed;inset:0;z-index:10;background:var(--paper);opacity:0;visibility:hidden;display:grid;place-items:center;perspective:1800px}
+.ob{position:relative;width:min(560px,86vw);aspect-ratio:1.5;transform-style:preserve-3d}
+.ob .pg{position:absolute;top:0;bottom:0;width:50%;background:#fffdf7;box-shadow:0 30px 50px -30px rgba(60,40,10,.4)}
+.ob .l{left:0;border-radius:8px 0 0 8px;background:var(--bc)}
+.ob .r{right:0;border-radius:0 8px 8px 0;background-image:repeating-linear-gradient(transparent 0 26px,#ebe6da 26px 27px);background-color:#fffdf7;padding:9% 8%}
+.ob .r small{display:block;font:500 11px "Work Sans";letter-spacing:.16em;color:var(--muted)}
+.ob .r b{display:block;margin-top:10px;font:400 clamp(22px,3vw,32px)/1.1 "DM Serif Display",serif;color:var(--ink)}
+.ob .cv{position:absolute;right:0;top:0;bottom:0;width:50%;background:var(--bc);border-radius:0 8px 8px 0;transform-origin:left center;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;color:var(--fc)}
+.ob .cv span{font:400 clamp(30px,4vw,44px) var(--ff)}
+
 footer{padding:0 20px 24px;text-align:center;font-size:13px;color:var(--muted)}
 footer a{color:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-@media (max-width:860px){
-  main{grid-template-columns:1fr;gap:48px;padding-top:40px}
-  .shelf{height:clamp(300px,52vh,420px)}
-  .spine::after{display:none}
+@media (max-width:900px){
+  main{grid-template-columns:1fr;gap:56px;padding-top:40px}
+  .tip{display:none}
 }
-@media (max-width:480px){.plain.edge{display:none}}
-@media (prefers-reduced-motion:reduce){.spine{transition:none}}
+@media (max-width:520px){.hide-xs{display:none}.stage{--u:.62px}}
+@media (prefers-reduced-motion:reduce){.ed{transition:none}}
 </style>
 </head>
 <body>
@@ -62,46 +81,60 @@ footer a{color:var(--muted)}
     <h1 data-in>Kalyani<br>Desai</h1>
     <p class="lede" data-in><b>One portfolio, two editions.</b> Only the look and feel change. Pull out the one that suits your mood. You can come back and read the other edition anytime.</p>
   </div>
-  <nav class="shelf" aria-label="Choose an edition">
-    <div class="plain edge" style="height:58%;background:#ddd3c2" aria-hidden="true"></div>
-    <div class="plain" style="height:66%;background:#cfc4b0" aria-hidden="true"></div>
-    <a class="spine bold" href="sunshine/" data-tip="big type, bright yellow" data-color="#f6d743"><span class="t" aria-hidden="true"><b>Bold</b><small>KALYANI DESAI</small></span><span class="sr-only">Bold edition: big type, bright yellow</span></a>
-    <a class="spine calm" href="ink/" data-tip="hand-drawn, cobalt ink" data-color="#1f44c8"><span class="t" aria-hidden="true"><b>Calm</b><small>KALYANI DESAI</small></span><span class="sr-only">Calm edition: hand-drawn, cobalt ink</span></a>
-    <div class="plain" style="height:62%;background:#d8cdb9" aria-hidden="true"></div>
-    <div class="plain edge" style="height:52%;background:#e3dacb" aria-hidden="true"></div>
-  </nav>
+  <div class="stage">
+    <nav class="shelf" aria-label="Choose an edition">
+      <svg class="pot hide-xs" style="width:calc(70*var(--u))" viewBox="0 0 70 110" aria-hidden="true"><path d="M35 62C33 40 20 30 8 26c16 2 25 11 27 24 2-20 12-33 28-40-13 13-19 30-19 52" fill="#7f9c7a"/><path d="M33 62c-6-10-16-14-26-14 10 4 16 9 18 16" fill="#6d8a69"/><path d="M14 64h42l-5 44H19z" fill="#c98f6b"/><path d="M12 62h46v7H12z" fill="#b57c59"/></svg>
+      <div class="end" aria-hidden="true"></div><span style="width:calc(40*var(--u));flex:none" aria-hidden="true"></span>
+      <div class="bk lean hide-xs" style="width:calc(50*var(--u));height:calc(330*var(--u));background:#c96f53" aria-hidden="true"></div>
+      <div class="bk" style="width:calc(60*var(--u));height:calc(390*var(--u));background:#7d8f7a" aria-hidden="true"></div>
+      <a class="bk ed bold" href="sunshine/" data-bc="#fbf0a4" data-fc="#1d1d1b" data-ff='"Archivo Black",sans-serif' data-name="Bold" data-bg="#fdfcf7"><span class="t" aria-hidden="true"><b>Bold</b><small>KALYANI DESAI</small></span><span class="mk" aria-hidden="true">K</span><span class="tip" aria-hidden="true">big type, butter yellow</span><span class="sr-only">Bold edition: big type, butter yellow</span></a>
+      <a class="bk ed calm" href="ink/" data-bc="#1f44c8" data-fc="#f3f1ec" data-ff='"Abril Fatface",serif' data-name="Calm" data-bg="#f3f1ec"><span class="t" aria-hidden="true"><b>Calm</b><small>KALYANI DESAI</small></span><span class="mk" aria-hidden="true">K</span><span class="tip" aria-hidden="true">hand-drawn, cobalt ink</span><span class="sr-only">Calm edition: hand-drawn, cobalt ink</span></a>
+      <div class="bk" style="width:calc(54*var(--u));height:calc(370*var(--u));background:#e2d6c0" aria-hidden="true"></div>
+      <div class="bk hide-xs" style="width:calc(46*var(--u));height:calc(340*var(--u));background:#3f4a5c" aria-hidden="true"></div>
+      <div class="end r" aria-hidden="true"></div>
+      <svg class="pot" style="width:calc(56*var(--u));margin-left:calc(30*var(--u))" viewBox="0 0 56 70" aria-hidden="true"><ellipse cx="28" cy="26" rx="12" ry="20" fill="#86a37e"/><path d="M28 10v30M22 18l6 4M34 24l-6 4" stroke="#6d8a69" stroke-width="1.5"/><path d="M12 40h32l-4 28H16z" fill="#e2d6c0"/><path d="M10 38h36v6H10z" fill="#d1c3a8"/></svg>
+      <svg class="trail" viewBox="0 0 90 150" aria-hidden="true"><path d="M45 0c-2 30 6 50-4 80s4 46 0 66" fill="none" stroke="#6d8a69" stroke-width="2"/><g fill="#7f9c7a"><ellipse cx="36" cy="22" rx="9" ry="6" transform="rotate(-30 36 22)"/><ellipse cx="54" cy="44" rx="9" ry="6" transform="rotate(30 54 44)"/><ellipse cx="36" cy="70" rx="9" ry="6" transform="rotate(-30 36 70)"/><ellipse cx="52" cy="96" rx="8" ry="5" transform="rotate(30 52 96)"/><ellipse cx="38" cy="122" rx="7" ry="5" transform="rotate(-30 38 122)"/></g></svg>
+    </nav>
+  </div>
 </main>
 <footer><a href="assets/Kalyani_Desai_CV.pdf">Download CV</a> · <a href="https://www.linkedin.com/in/kalyani-desai-2188a98a/">LinkedIn</a></footer>
-<div class="wipe" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"><div class="ob"><div class="pg l"></div><div class="pg r"><small>CHAPTER 1</small><b>Hello, I'm Kalyani</b></div><div class="cv"><span></span></div></div></div>
 
 <script src="assets/js/gsap.min.js"></script>
 <script>
 (function(){
   if (!window.gsap) return;
-  const wipe = document.querySelector(".wipe");
+  const veil = document.querySelector(".veil"), ob = veil.querySelector(".ob"), cv = veil.querySelector(".cv");
   const mm = gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.timeline({defaults:{ease:"power3.out"}})
-      .from("[data-in]", {y:20, opacity:0, duration:.8, stagger:.1})
-      .from(".shelf > *", {yPercent:100, opacity:0, duration:.9, stagger:.07, ease:"power4.out", clearProps:"transform,opacity"}, .2);
+      .from("[data-in]", {y:20, opacity:0, duration:.9, stagger:.12})
+      .from(".shelf > .bk, .shelf > .end", {y:30, opacity:0, duration:.8, stagger:.05, ease:"power2.out", clearProps:"transform,opacity"}, .25)
+      .from(".shelf .pot, .trail", {opacity:0, duration:.8}, .7);
 
-    document.querySelectorAll(".spine").forEach(sp => {
-      sp.addEventListener("click", e => {
+    document.querySelectorAll(".ed").forEach(ed => {
+      ed.addEventListener("click", e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
         e.preventDefault();
-        const r = sp.getBoundingClientRect(), W = innerWidth, H = innerHeight;
-        gsap.set(wipe, {visibility:"visible", background:sp.dataset.color,
-          clipPath:`inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px)`});
-        gsap.timeline({onComplete:() => { location.href = sp.getAttribute("href"); }})
-          .to(sp, {y:-80, duration:.35, ease:"power2.out"})
-          .to(wipe, {clipPath:"inset(0px 0px 0px 0px)", duration:.6, ease:"power3.inOut"}, "-=.1");
+        const d = ed.dataset;
+        veil.style.setProperty("--bc", d.bc); veil.style.setProperty("--fc", d.fc); veil.style.setProperty("--ff", d.ff);
+        cv.querySelector("span").textContent = d.name;
+        gsap.set(veil, {visibility:"visible", opacity:0, backgroundColor:getComputedStyle(document.body).backgroundColor});
+        gsap.set(ob, {scale:.9, y:20, opacity:0}); gsap.set(cv, {rotateY:0});
+        gsap.timeline({onComplete:() => { location.href = ed.getAttribute("href"); }})
+          .to(ed, {y:-60, duration:.5, ease:"power2.out"})
+          .to(veil, {opacity:1, duration:.6, ease:"power1.inOut"}, .25)
+          .to(ob, {scale:1, y:0, opacity:1, duration:.6, ease:"power2.out"}, .6)
+          .to(cv, {rotateY:-180, duration:1, ease:"power2.inOut"}, 1.05)
+          .to(ob, {opacity:0, scale:1.04, duration:.5, ease:"power1.in"}, 2.05)
+          .to(veil, {backgroundColor:d.bg, duration:.5, ease:"none"}, 2.05);
       });
     });
   });
   addEventListener("pageshow", ev => {
     if (!ev.persisted) return;
-    gsap.set(".spine", {clearProps:"transform"});
-    gsap.set(wipe, {visibility:"hidden", clearProps:"clipPath"});
+    gsap.set(".ed", {clearProps:"transform"});
+    gsap.set(veil, {visibility:"hidden", opacity:0});
   });
 })();
 </script>
