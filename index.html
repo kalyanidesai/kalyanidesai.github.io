@@ -1,10 +1,198 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kalyani Desai · Portfolio</title><meta name="claude:search" content="A chooser page linking two versions of a technical writer portfolio website: a bold yellow design with big type and floating labels, and a cobalt blue hand-drawn line-art design. Each site covers experience, case studies, AI agents, talks, community work and contact.">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Abril+Fatface&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Work Sans",system-ui;background:#fdfcf7;color:#1d1d1b;min-height:100vh;display:grid;place-items:center;padding:32px}
-h1{font:400 clamp(36px,6vw,64px)/1 "Archivo Black";margin:0 0 8px;text-align:center}p{text-align:center;margin:0 0 32px;color:#4a4840}
-.g{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:24px}a{display:block;text-decoration:none;border-radius:28px;padding:40px 32px;min-height:240px;transition:transform .2s}a:hover{transform:translateY(-4px)}
-.s{background:#fbf0a4;color:#1d1d1b}.s b{font:400 40px/1 "Archivo Black"}.i{background:#f3f1ec;color:#1f44c8;border:2.5px solid #1f44c8}.i b{font:400 44px/1 "Abril Fatface"}a span{display:block;margin-top:12px}
-@media(max-width:700px){.g{grid-template-columns:1fr}}</style></head>
-<body><main><h1>Kalyani Desai</h1><p>Senior Technical Writer · Red Hat · Pick a look</p>
-<div class="g"><a class="s" href="sunshine/index.html"><b>Sunshine Bold</b><span>Big type, yellow arch and floating chips</span></a><a class="i" href="ink/index.html"><b>Blue Ink</b><span>Cobalt hand-drawn line art on paper</span></a></div></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalyani Desai · Portfolio 2026</title>
+<meta name="description" content="Kalyani Desai, Senior Technical Writer at Red Hat. One portfolio in two editions: pick the bold Marigold edition or the hand-drawn Indigo edition.">
+<meta property="og:title" content="Kalyani Desai · Portfolio 2026">
+<meta property="og:description" content="One portfolio, two editions. Senior Technical Writer at Red Hat, AI for documentation, international speaker.">
+<meta property="og:image" content="https://kalyanidesai.github.io/assets/kalyani-portrait.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Abril+Fatface&family=DM+Serif+Display&family=Caveat:wght@600&family=Work+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f1e6;--ink:#1d1d1b;--muted:#6b6655;--y:#fbe26a;--y2:#f3cf3a;--b:#1f44c8;--b2:#16329a;--cream:#f3f1ec;--wood:#a87b4f;--wood2:#8a6240;--ease:cubic-bezier(.2,.7,.2,1)}
+html,body{margin:0}
+body{min-height:100svh;background:var(--paper);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:inherit}
+.wrap{flex:1;display:flex;flex-direction:column;align-items:center;padding:clamp(32px,6vh,64px) 20px 32px}
+
+/* Name */
+.eyebrow{margin:0;font-weight:500;font-size:clamp(13px,1.4vw,15px);letter-spacing:.04em;color:var(--muted);text-align:center}
+h1{margin:16px 0 0;font:400 clamp(52px,9vw,128px)/1 "DM Serif Display",serif;letter-spacing:-.01em;text-align:center}
+.hl{position:relative;display:inline-block;padding:0 .08em;z-index:0}
+.hl::before{content:"";position:absolute;left:-.04em;right:-.06em;top:.42em;bottom:.04em;background:var(--y);border-radius:.08em .2em .12em .18em;transform:skew(-8deg) rotate(-1.2deg);transform-origin:left center;z-index:-1}
+.lede{margin:20px 0 0;text-align:center;font:400 clamp(22px,2.6vw,32px)/1.2 "DM Serif Display",serif}
+.lede em{font-style:normal;font-family:"Caveat",cursive;font-weight:600;color:var(--b);font-size:1.15em}
+.sub{margin:12px auto 0;max-width:560px;text-align:center;color:var(--muted);font-size:clamp(15px,1.6vw,17px)}
+
+/* Shelf */
+.shelf-area{position:relative;width:min(1120px,100%);margin-top:clamp(36px,6vh,64px)}
+.row{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,1.2vw,14px);padding:0 clamp(0px,3vw,40px)}
+.board{position:relative;height:22px;background:var(--wood);border-radius:4px;box-shadow:0 22px 34px -10px rgba(80,50,20,.35)}
+.board::after{content:"";position:absolute;left:0;right:0;top:22px;height:12px;background:var(--wood2);border-radius:0 0 3px 3px}
+
+.spine{width:clamp(30px,3.4vw,46px);border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;box-shadow:inset -4px 0 0 rgba(0,0,0,.07)}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 clamp(11px,1.1vw,13px) "Space Grotesk",sans-serif;letter-spacing:.06em;color:rgba(29,29,27,.62);white-space:nowrap}
+.lean{transform:rotate(-6deg);transform-origin:bottom right;margin-right:6px}
+.plant{width:clamp(44px,5vw,64px);align-self:flex-end}
+
+/* Books */
+.book{position:relative;display:block;width:clamp(150px,21vw,270px);aspect-ratio:2/3;text-decoration:none;perspective:1600px;font-size:clamp(9px,1.25vw,16px);transition:transform .45s var(--ease),filter .45s var(--ease);outline:none}
+.book .body{position:absolute;inset:0;border-radius:4px 10px 10px 4px;transform-style:preserve-3d}
+.book .page{position:absolute;inset:3% 2% 3% 4%;background:#fffdf7;border-radius:2px 8px 8px 2px;padding:12% 10%;background-image:repeating-linear-gradient(transparent 0 1.9em,#e3e8f2 1.9em calc(1.9em + 1px));box-shadow:inset 6px 0 10px rgba(0,0,0,.06)}
+.book .page small{display:block;font:600 .8em "Work Sans";letter-spacing:.12em;color:var(--muted)}
+.book .page b{display:block;margin-top:.6em;font:400 2em/1.05 "DM Serif Display",serif;color:var(--ink)}
+.book .page p{margin:.8em 0 0;font-size:1em;color:var(--muted)}
+.cover{position:absolute;inset:0;border-radius:4px 10px 10px 4px;padding:11% 10% 10% 13%;display:flex;flex-direction:column;transform-origin:left center;backface-visibility:hidden;box-shadow:0 18px 30px -12px rgba(40,30,10,.35);overflow:hidden}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7%;background:rgba(0,0,0,.09)}
+.cover .ed{font:600 .74em "Work Sans";letter-spacing:.12em;padding-right:12%}
+.cover .who{margin-top:.9em;line-height:.98}
+.cover .what{margin-top:.6em;font-size:1.05em}
+.cover .mood{margin-top:auto;font-size:1em;line-height:1.35}
+.cover .open{margin-top:.9em;font:600 .9em "Work Sans";display:inline-flex;align-items:center;gap:.4em}
+.ribbon{position:absolute;right:7%;top:-2px;width:8%;height:22%;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transition:height .45s var(--ease)}
+
+.m .cover{background:var(--y);color:var(--ink)}
+.m .who{font:400 2.7em/0.98 "Archivo Black",sans-serif;letter-spacing:-.01em}
+.m .what{font-weight:600}
+.m .ribbon{background:var(--ink)}
+.m .burst{position:absolute;right:9%;top:38%;width:24%;aspect-ratio:1;color:var(--ink)}
+
+.i .cover{background:var(--b);color:var(--cream)}
+.i .who{font:400 2.9em/0.98 "Abril Fatface",serif}
+.i .what{font-family:"Space Grotesk",sans-serif}
+.i .mood{font:600 1.45em/1.15 "Caveat",cursive}
+.i .ribbon{background:var(--y)}
+.i .star{position:absolute;right:9%;top:40%;width:24%;aspect-ratio:1}
+.i .page b{font-family:"Abril Fatface",serif;color:var(--b)}
+
+.m{transform:rotate(-2deg);transform-origin:bottom center}
+.i{transform:rotate(1.5deg);transform-origin:bottom center}
+@media (hover:hover){
+  .book:hover,.book:focus-visible{transform:translateY(-22px) rotate(0deg) scale(1.03);z-index:2}
+  .book:hover .ribbon,.book:focus-visible .ribbon{height:30%}
+  .row:has(.book:hover) .book:not(:hover){filter:saturate(.7) brightness(.97)}
+}
+.book:focus-visible .cover{outline:3px solid var(--ink);outline-offset:4px}
+.i:focus-visible .cover{outline-color:var(--b)}
+
+.hint{position:absolute;font:600 clamp(20px,2vw,26px)/1.1 "Caveat",cursive;color:var(--muted);pointer-events:none}
+.hint svg{display:block}
+.h1{left:2%;top:4%}
+.h2{right:2%;top:4%;text-align:right}
+
+.note{margin:44px auto 0;max-width:640px;text-align:center;font-size:clamp(14px,1.5vw,16px);color:var(--muted)}
+.note b{color:var(--ink);font-weight:600}
+footer{padding:16px 20px 24px;text-align:center;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}
+
+@media (max-width:860px){.hide-s{display:none}.hint{display:none}}
+@media (max-width:520px){.hide-xs{display:none}.row{gap:14px}.book{width:42vw}}
+@media (prefers-reduced-motion:reduce){.book,.ribbon{transition:none}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow" data-in>Senior Technical Writer · Red Hat · International speaker</p>
+  <h1 data-in><span class="hl">Kalyani Desai</span></h1>
+  <p class="lede" data-in>One portfolio. Two editions. <em>Pick your mood.</em></p>
+  <p class="sub" data-in>Both books hold the same story, chapter for chapter. Only the look and feel change, so take whichever one suits you today.</p>
+
+  <div class="shelf-area">
+    <div class="hint h1 hide-s" aria-hidden="true">feeling bold?
+      <svg width="90" height="60" viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10 6c20 6 46 18 62 40"/><path d="M58 44l14 4 2-14"/></svg></div>
+    <div class="hint h2 hide-s" aria-hidden="true">feeling calm?
+      <svg width="90" height="60" viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="margin-left:auto"><path d="M80 6C60 12 34 24 18 46"/><path d="M32 44l-14 4-2-14"/></svg></div>
+
+    <div class="row">
+      <div class="spine hide-xs hide-s" style="height:56%;background:#e7d9c0" aria-hidden="true"><span>Docs-as-code</span></div>
+      <div class="spine hide-xs" style="height:66%;background:#c98f6b" aria-hidden="true"><span>AsciiDoc</span></div>
+      <div class="spine hide-xs lean" style="height:62%;background:#9fb0a0" aria-hidden="true"><span>JTBD</span></div>
+
+      <a class="book m" href="sunshine/" data-book aria-label="Open the Marigold edition: bold and bright">
+        <div class="body">
+          <div class="page" aria-hidden="true"><small>CHAPTER 1</small><b>Hello, I'm Kalyani</b><p>Turning the page…</p></div>
+          <div class="cover">
+            <span class="ribbon" aria-hidden="true"></span>
+            <span class="ed">THE MARIGOLD EDITION</span>
+            <span class="who">Kalyani<br>Desai</span>
+            <span class="what">Portfolio 2026</span>
+            <svg class="burst" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 2l3.2 12.2L34 8l-6.2 10.8L40 20l-12.2 3.2L34 32l-10.8-6.2L20 38l-3.2-12.2L6 32l6.2-8.8L0 20l12.2-1.2L6 8l10.8 6.2z"/></svg>
+            <span class="mood">For a bold, bright mood. Big type, sunny yellow, loud and proud.</span>
+            <span class="open">Open this edition <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </a>
+
+      <a class="book i" href="ink/" data-book aria-label="Open the Indigo edition: calm and hand-drawn">
+        <div class="body">
+          <div class="page" aria-hidden="true"><small>CHAPTER 1</small><b>Hello, I'm Kalyani</b><p>Turning the page…</p></div>
+          <div class="cover">
+            <span class="ribbon" aria-hidden="true"></span>
+            <span class="ed">THE INDIGO EDITION</span>
+            <span class="who">Kalyani<br>Desai</span>
+            <span class="what">Portfolio 2026</span>
+            <svg class="star" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 3l4.5 12.5L37 20l-12.5 4.5L20 37l-4.5-12.5L3 20l12.5-4.5z"/></svg>
+            <span class="mood">for a calm, thoughtful mood, hand-drawn in cobalt ink</span>
+            <span class="open">Open this edition <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </a>
+
+      <div class="spine hide-xs" style="height:60%;background:#d6c3e0" aria-hidden="true"><span>Accessibility</span></div>
+      <div class="spine hide-xs hide-s" style="height:68%;background:#e9d38a" aria-hidden="true"><span>AI agents</span></div>
+      <svg class="plant hide-xs hide-s" viewBox="0 0 64 120" aria-hidden="true"><path d="M32 70C30 46 14 34 6 30c14 0 24 10 26 24 2-20 12-34 26-40-12 12-18 30-18 56" fill="#7f9c7a"/><path d="M14 74h36l-5 44H19z" fill="#c98f6b"/></svg>
+    </div>
+    <div class="board" aria-hidden="true"></div>
+  </div>
+
+  <p class="note" data-in><b>Same chapters inside both:</b> experience, case studies, 13 AI agents, talks and community work. You can come back and read the other edition anytime.</p>
+</main>
+<footer><a href="assets/Kalyani_Desai_CV.pdf">Download CV</a> · <a href="https://www.linkedin.com/in/kalyani-desai-2188a98a/">LinkedIn</a></footer>
+
+<script src="assets/js/gsap.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap) return;
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const tl = gsap.timeline({defaults:{ease:"power3.out"}});
+    tl.from("[data-in]", {y:18, opacity:0, duration:.7, stagger:.08})
+      .from(".board", {scaleX:.6, opacity:0, duration:.6}, .2)
+      .from(".row > *", {y:-60, opacity:0, duration:.7, stagger:.06, ease:"bounce.out", clearProps:"transform,opacity"}, .35)
+      .from(".hint", {opacity:0, duration:.6}, 1.1);
+    // highlighter swipe on the name
+    const sheet = document.createElement("style");
+    sheet.textContent = ".hl.swipe::before{animation:swipe .8s .35s cubic-bezier(.2,.7,.2,1) both}@keyframes swipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}";
+    document.head.appendChild(sheet);
+    document.querySelector(".hl").classList.add("swipe");
+
+    // open the cover, then go
+    document.querySelectorAll("[data-book]").forEach(book => {
+      book.addEventListener("click", e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
+        const href = book.getAttribute("href");
+        document.querySelectorAll("[data-book]").forEach(b => { if (b !== book) gsap.to(b, {opacity:.35, duration:.3}); });
+        gsap.timeline({onComplete:() => { window.location.href = href; }})
+          .to(book, {y:-30, rotate:0, scale:1.08, duration:.35, ease:"power2.out"})
+          .to(book.querySelector(".cover"), {rotateY:-155, duration:.75, ease:"power2.inOut"}, "-=.05")
+          .to({}, {duration:.15});
+      });
+    });
+  });
+  // reset when coming back with the browser's back button
+  window.addEventListener("pageshow", ev => {
+    if (!ev.persisted) return;
+    gsap.set("[data-book], .cover", {clearProps:"all"});
+  });
+})();
+</script>
+</body>
+</html>
